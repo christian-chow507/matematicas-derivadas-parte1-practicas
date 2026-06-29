@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derivadas — Notaciones y Taller sen(x)</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+<style>
+  :root {
+    --black: #0D0D0D;
+    --white: #FFFFFF;
+    --green: #1B6B3A;
+    --green-light: #D6EDDE;
+    --green-mid: #2D9B57;
+    --blue: #1A3F6F;
+    --blue-light: #D6E4F7;
+    --blue-mid: #2563B0;
+    --lavender: #7C6FA0;
+    --lavender-light: #EDE9F7;
+    --amber: #D97706;
+    --amber-light: #FEF3C7;
+    --red: #B91C1C;
+    --red-light: #FEE2E2;
+    --teal: #0F6E56;
+    --teal-light: #D1FAE5;
+    --gray-100: #F5F5F5;
+    --gray-200: #E5E5E5;
+    --gray-400: #9CA3AF;
+    --gray-600: #4B5563;
+    --gray-800: #1F2937;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Georgia', serif;
+    background: #F8F8F8;
+    color: var(--black);
+    line-height: 1.7;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: var(--black);
+    color: var(--white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(255,255,255,0.03) 79px, rgba(255,255,255,0.03) 80px),
+      repeating-linear-gradient(0deg,  transparent, transparent 79px, rgba(255,255,255,0.03) 79px, rgba(255,255,255,0.03) 80px);
+  }
+  .cover-tag { font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--green-mid); margin-bottom: 24px; position: relative; }
+  .cover h1  { font-size: clamp(36px,6vw,68px); font-weight: 400; letter-spacing: -1px; line-height: 1.1; margin-bottom: 14px; position: relative; }
+  .cover h1 span { color: var(--green-mid); }
+  .cover-sub { font-size: 17px; color: var(--gray-400); margin-bottom: 48px; position: relative; }
+  .cover-badges { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; position: relative; }
+  .badge { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: 4px; padding: 7px 14px; font-family: Arial, sans-serif; font-size: 12px; color: var(--gray-400); }
+  .badge.red { background: rgba(185,28,28,0.15); border-color: var(--red); color: #FCA5A5; font-weight: bold; }
+
+  /* ── MAIN ── */
+  .main { max-width: 980px; margin: 0 auto; padding: 60px 24px; }
+
+  /* ── SECTION TITLE ── */
+  .sec-title { font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--gray-400); margin: 56px 0 28px; padding-bottom: 10px; border-bottom: 1px solid var(--gray-200); }
+
+  /* ── NOTATION GRID ── */
+  .notation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .nc {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    padding: 20px;
+    position: relative;
+    transition: box-shadow .15s;
+  }
+  .nc:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  .nc.yeye { border: 2px solid var(--blue-mid); background: var(--blue-light); }
+  .nc .math-big { font-size: 1.3em; text-align: center; margin: 10px 0 14px; }
+  .nc .who { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; color: var(--gray-600); margin-bottom: 6px; }
+  .nc .when { font-family: Arial, sans-serif; font-size: 12px; color: var(--gray-600); line-height: 1.5; }
+  .yeye-badge { position: absolute; top: 10px; right: 10px; background: var(--blue-mid); color: var(--white); font-family: Arial, sans-serif; font-size: 10px; letter-spacing: 1px; padding: 3px 8px; border-radius: 4px; }
+
+  /* ── USO GRID ── */
+  .uso-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .uso-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: 10px; padding: 20px; }
+  .uso-card .tag { display: inline-block; font-family: Arial, sans-serif; font-size: 10px; letter-spacing: 1.5px; padding: 3px 9px; border-radius: 4px; margin-bottom: 10px; }
+  .tag-green  { background: var(--green-light); color: var(--green); }
+  .tag-amber  { background: var(--amber-light); color: var(--amber); }
+  .tag-blue   { background: var(--blue-light);  color: var(--blue); }
+  .uso-card h4 { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; color: var(--black); margin-bottom: 8px; }
+  .uso-card p  { font-family: Arial, sans-serif; font-size: 13px; color: var(--gray-600); line-height: 1.6; }
+
+  .tip-box { background: var(--blue-light); border-left: 4px solid var(--blue-mid); border-radius: 0 8px 8px 0; padding: 14px 18px; margin-top: 16px; font-family: Arial, sans-serif; font-size: 13px; color: var(--blue); }
+  .tip-box strong { color: var(--blue); }
+
+  /* ── TALLER ── */
+  .taller-outer { background: var(--white); border: 2px solid var(--red); border-radius: 12px; overflow: hidden; }
+  .taller-header { background: var(--red-light); border-bottom: 1px solid #FECACA; padding: 18px 24px; display: flex; align-items: flex-start; gap: 14px; }
+  .taller-icon { width: 36px; height: 36px; border-radius: 50%; background: var(--red); color: var(--white); font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  .taller-header h3 { font-family: Arial, sans-serif; font-size: 14px; color: var(--red); line-height: 1.6; }
+  .taller-body { padding: 28px 28px 24px; }
+
+  .part-label { font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gray-400); margin: 24px 0 16px; padding-bottom: 6px; border-bottom: 1px dashed var(--gray-200); }
+
+  /* Step */
+  .step-block { margin-bottom: 20px; }
+  .step-head { font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray-400); display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .step-num { width: 22px; height: 22px; border-radius: 50%; background: var(--gray-200); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; color: var(--gray-600); flex-shrink: 0; }
+  .step-content { border-left: 3px solid var(--blue-mid); background: var(--gray-100); border-radius: 0 8px 8px 0; padding: 16px 20px; font-size: 15px; }
+
+  /* Prop pills */
+  .prop-pill { display: inline-block; background: var(--amber-light); border: 1px solid #FDE68A; color: #92400E; font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 0.5px; padding: 3px 9px; border-radius: 4px; margin: 3px 3px 3px 0; }
+
+  /* Answer */
+  .answer-box { background: var(--green-light); border: 1.5px solid var(--green-mid); border-radius: 8px; padding: 16px 20px; margin-top: 16px; }
+  .answer-label { font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--green); margin-bottom: 8px; }
+
+  .normal-box { background: var(--blue-light); border: 1.5px solid var(--blue-mid); border-radius: 8px; padding: 16px 20px; margin-top: 14px; }
+  .normal-label { font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; }
+
+  /* Visual SVG container */
+  .vis { background: var(--gray-100); border: 1px solid var(--gray-200); border-radius: 8px; margin: 16px 0; overflow: hidden; }
+
+  /* Props used */
+  .props-used { background: var(--gray-100); border: 1px solid var(--gray-200); border-radius: 8px; padding: 16px 20px; margin-top: 20px; }
+  .props-label { font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray-400); margin-bottom: 10px; }
+
+  /* Lesson */
+  .lesson-box { background: var(--amber-light); border-left: 3px solid var(--amber); border-radius: 0 8px 8px 0; padding: 13px 17px; margin-top: 16px; font-family: Arial, sans-serif; font-size: 13px; color: #92400E; }
+  .lesson-box strong { color: var(--amber); }
+
+  /* Cheatsheet */
+  .cheatsheet { background: var(--black); color: var(--white); border-radius: 12px; padding: 40px; margin-top: 56px; }
+  .cheatsheet h2 { font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--green-mid); margin-bottom: 28px; }
+  .cheat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .cheat-item { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px; }
+  .cheat-item h4 { font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray-400); margin-bottom: 10px; }
+  .cheat-item p  { font-size: 14px; color: #D1D5DB; line-height: 1.8; }
+
+  @media (max-width: 600px) {
+    .cheat-grid { grid-template-columns: 1fr; }
+    .cover h1 { font-size: 32px; }
+    .main { padding: 40px 16px; }
+  }
+
+  .divider { border: none; border-top: 1px solid var(--gray-200); margin: 48px 0; }
+</style>
+</head>
+<body>
+
+<!-- ══════════ PORTADA ══════════ -->
+<div class="cover">
+  <div class="cover-tag">Cálculo Diferencial · 12vo · IBB Bilingüe</div>
+  <h1>Derivadas:<br><span>Notaciones &amp; Taller</span></h1>
+  <p class="cover-sub">Cuándo se usa · Notaciones · Secante, Tangente y Normal en f(x) = sen x</p>
+  <div class="cover-badges">
+    <div class="badge red">🔴 MODO CRISIS — &lt;24h</div>
+    <div class="badge">Solo definición (límite)</div>
+    <div class="badge">Problema probable del examen</div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ══════════ 1. NOTACIONES ══════════ -->
+<p class="sec-title">Las notaciones de la derivada</p>
+
+<div class="notation-grid">
+
+  <div class="nc yeye">
+    <div class="yeye-badge">LA MÁS USADA</div>
+    <div class="math-big">\(\dfrac{dy}{dx}\)</div>
+    <div class="who">Leibniz</div>
+    <div class="when">Ideal para: regla de la cadena, variables separables, integrales. Muestra explícitamente qué derivamos respecto a qué variable.</div>
+  </div>
+
+  <div class="nc">
+    <div class="math-big">\(f'(x)\)</div>
+    <div class="who">Lagrange (prima)</div>
+    <div class="when">Ideal para: funciones, evaluar en puntos, rectas tangentes. La más limpia visualmente para este tema.</div>
+  </div>
+
+  <div class="nc">
+    <div class="math-big">\(\dot{y}\)</div>
+    <div class="who">Newton (punto)</div>
+    <div class="when">Exclusiva de física y dinámica — derivadas respecto al tiempo. Rara en cálculo puro de bachillerato.</div>
+  </div>
+
+  <div class="nc">
+    <div class="math-big">\(Df(x)\)</div>
+    <div class="who">Euler / operador D</div>
+    <div class="when">Ecuaciones diferenciales y álgebra de operadores. No se usa en este nivel.</div>
+  </div>
+
+</div>
+
+<div class="tip-box" style="margin-top:18px">
+  <strong>Nota:</strong> dy/dx no es una fracción real — es la notación compacta del límite \(\lim_{h\to0}\dfrac{f(x+h)-f(x)}{h}\). Pero en la práctica se comporta como fracción en muchas reglas (regla de la cadena, etc.).
+</div>
+
+<!-- ══════════ 2. CUÁNDO SE USA ══════════ -->
+<p class="sec-title">¿Cuándo se usa la derivada?</p>
+
+<div class="uso-grid">
+
+  <div class="uso-card">
+    <div class="tag tag-green">Razón de cambio instantánea</div>
+    <h4>Cambio en un instante</h4>
+    <p>Cuando algo varía y preguntan <em>qué tan rápido</em> cambia en un instante exacto. Velocidad, temperatura, precio. La derivada <strong>es</strong> la razón de cambio instantánea.</p>
+  </div>
+
+  <div class="uso-card">
+    <div class="tag tag-amber">TVM — Tasa de Variación Media</div>
+    <h4>Entre dos puntos</h4>
+    <p>
+      \[\text{TVM} = \frac{f(b)-f(a)}{b-a}\]
+      Es la pendiente de la <strong>recta secante</strong> entre \(a\) y \(b\). Solo requiere álgebra — no necesitas derivar.
+    </p>
+  </div>
+
+  <div class="uso-card">
+    <div class="tag tag-blue">TVI — Tasa de Variación Instantánea</div>
+    <h4>En un punto exacto</h4>
+    <p>
+      Es exactamente \(f'(a)\). Se obtiene aplicando la definición (límite cuando \(h\to0\)). Es la pendiente de la <strong>recta tangente</strong> en \(x=a\).
+    </p>
+  </div>
+
+</div>
+
+<div class="tip-box">
+  <strong>Conexión clave:</strong> TVM \(\xrightarrow{h\to0}\) TVI. La recta secante se convierte en recta tangente cuando los dos puntos se acercan hasta coincidir. Ese es exactamente el límite de la definición de derivada.
+</div>
+
+<hr class="divider">
+
+<!-- ══════════ 3. TALLER ══════════ -->
+<p class="sec-title">Taller — Problema probable del examen</p>
+
+<div class="taller-outer">
+  <div class="taller-header">
+    <div class="taller-icon">T</div>
+    <h3>
+      Dada \(f(x) = \sin x\):<br>
+      (a) Determina la ecuación de la recta secante entre \(x = \dfrac{\pi}{3}\) y \(x = \dfrac{3\pi}{4}\)<br>
+      (b) Determina la ecuación de la recta tangente y normal en \(x = \dfrac{3\pi}{4}\)
+    </h3>
+  </div>
+
+  <div class="taller-body">
+
+    <!-- ─── PARTE A: SECANTE ─── -->
+    <p class="part-label">Parte A — Recta Secante (TVM)</p>
+
+    <div class="step-block">
+      <div class="step-head"><span class="step-num">1</span> Evalúa los puntos de la función</div>
+      <div class="step-content">
+        <div class="prop-pill">Propiedad: sen(π/3) = √3/2</div>
+        <div class="prop-pill">Propiedad: sen(3π/4) = √2/2</div>
+        <br><br>
+        \[
+          f\!\left(\frac{\pi}{3}\right) = \sin\frac{\pi}{3} = \frac{\sqrt{3}}{2}
+          \quad\Rightarrow\quad
+          P_1 = \left(\frac{\pi}{3},\;\frac{\sqrt{3}}{2}\right)
+        \]
+        \[
+          f\!\left(\frac{3\pi}{4}\right) = \sin\frac{3\pi}{4} = \frac{\sqrt{2}}{2}
+          \quad\Rightarrow\quad
+          P_2 = \left(\frac{3\pi}{4},\;\frac{\sqrt{2}}{2}\right)
+        \]
+      </div>
+    </div>
+
+    <div class="step-block">
+      <div class="step-head"><span class="step-num">2</span> Pendiente de la secante = TVM</div>
+      <div class="step-content">
+        \[
+          m_s = \frac{f(b)-f(a)}{b-a}
+              = \frac{\dfrac{\sqrt{2}}{2} - \dfrac{\sqrt{3}}{2}}{\dfrac{3\pi}{4} - \dfrac{\pi}{3}}
+              = \frac{\dfrac{\sqrt{2}-\sqrt{3}}{2}}{\dfrac{9\pi-4\pi}{12}}
+              = \frac{\dfrac{\sqrt{2}-\sqrt{3}}{2}}{\dfrac{5\pi}{12}}
+        \]
+        \[
+          m_s = \frac{\sqrt{2}-\sqrt{3}}{2}\cdot\frac{12}{5\pi}
+              = \frac{6(\sqrt{2}-\sqrt{3})}{5\pi}
+              \approx \frac{6(1.4142-1.7321)}{15.708}
+              \approx -0.1214
+        \]
+      </div>
+    </div>
+
+    <div class="step-block">
+      <div class="step-head"><span class="step-num">3</span> Ecuación de la recta secante</div>
+      <div class="step-content">
+        Usando \(P_2 = \left(\dfrac{3\pi}{4},\,\dfrac{\sqrt{2}}{2}\right)\) y la forma punto-pendiente \(y - y_0 = m(x-x_0)\):
+        \[
+          y - \frac{\sqrt{2}}{2} = \frac{6(\sqrt{2}-\sqrt{3})}{5\pi}\!\left(x - \frac{3\pi}{4}\right)
+        \]
+      </div>
+    </div>
+
+    <div class="answer-box">
+      <div class="answer-label">✅ Recta Secante</div>
+      \[
+        y = \frac{6(\sqrt{2}-\sqrt{3})}{5\pi}\!\left(x - \frac{3\pi}{4}\right) + \frac{\sqrt{2}}{2}
+        \qquad\approx\qquad
+        y \approx -0.1214\,x + 1.0
+      \]
+    </div>
+
+    <!-- Visual secante -->
+    <div class="vis">
+      <svg width="100%" viewBox="0 0 680 200">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <line x1="40" y1="100" x2="640" y2="100" stroke="#9CA3AF" stroke-width="0.5" marker-end="url(#arr)"/>
+        <line x1="80" y1="10"  x2="80"  y2="185" stroke="#9CA3AF" stroke-width="0.5" marker-end="url(#arr)"/>
+        <!-- sen(x) curve approximation -->
+        <path d="M80,100 C110,50 150,15 200,100 C250,185 290,185 340,100 C390,15 430,15 480,100 C530,185 570,185 620,130"
+              fill="none" stroke="#4B5563" stroke-width="1.5"/>
+        <!-- secant line -->
+        <line x1="100" y1="96" x2="570" y2="153" stroke="#2563B0" stroke-width="1.5" stroke-dasharray="6 3"/>
+        <!-- P1 -->
+        <circle cx="232" cy="48" r="5" fill="#2563B0"/>
+        <text x="240" y="43" font-family="Arial" font-size="11" fill="#1A3F6F">P₁ (π/3, √3/2)</text>
+        <!-- P2 -->
+        <circle cx="355" cy="97" r="5" fill="#2563B0"/>
+        <text x="363" y="92" font-family="Arial" font-size="11" fill="#1A3F6F">P₂ (3π/4, √2/2)</text>
+        <!-- axes labels -->
+        <text x="90"  y="113" font-family="Arial" font-size="11" fill="#9CA3AF">0</text>
+        <text x="630" y="113" font-family="Arial" font-size="11" fill="#9CA3AF">x</text>
+        <text x="84"  y="16"  font-family="Arial" font-size="11" fill="#9CA3AF">y</text>
+        <text x="480" y="148" font-family="Arial" font-size="11" fill="#1A3F6F">recta secante</text>
+        <text x="195" y="190" font-family="Arial" font-size="11" fill="#9CA3AF">y = sen x</text>
+      </svg>
+    </div>
+
+    <!-- ─── PARTE B: TANGENTE Y NORMAL ─── -->
+    <p class="part-label" style="margin-top:28px">Parte B — Derivada por Definición → Tangente y Normal en x = 3π/4</p>
+
+    <div class="step-block">
+      <div class="step-head"><span class="step-num">4</span> Deriva f(x) = sen x por definición</div>
+      <div class="step-content">
+        \[
+          f'(x) = \lim_{h\to0}\frac{\sin(x+h)-\sin x}{h}
+        \]
+        <br>
+        <div class="prop-pill">Propiedad: sen(A+B) = sen A · cos B + cos A · sen B</div>
+        <br><br>
+        \[
+          = \lim_{h\to0}\frac{\sin x\cos h + \cos x\sin h - \sin x}{h}
+          = \lim_{h\to0}\frac{\sin x(\cos h - 1) + \cos x\sin h}{h}
+        \]
+        \[
+          = \lim_{h\to0}\left[\sin x\cdot\frac{\cos h - 1}{h} + \cos x\cdot\frac{\sin h}{h}\right]
+        \]
+        <br>
+        <div class="prop-pill">Límite trig #1: lím(h→0) sen(h)/h = 1</div>
+        <div class="prop-pill">Límite trig #2: lím(h→0) (cos h − 1)/h = 0</div>
+        <br><br>
+        \[
+          = \sin x \cdot 0 + \cos x \cdot 1
+        \]
+        \[
+          \boxed{f'(x) = \cos x}
+        \]
+      </div>
+    </div>
+
+    <div class="step-block">
+      <div class="step-head"><span class="step-num">5</span> Evalúa la derivada en x = 3π/4</div>
+      <div class="step-content">
+        <div class="prop-pill">Propiedad: cos(3π/4) = −√2/2</div>
+        <br><br>
+        \[
+          m_T = f'\!\left(\frac{3\pi}{4}\right) = \cos\frac{3\pi}{4} = -\frac{\sqrt{2}}{2} \approx -0.7071
+        \]
+        <br>
+        Pendiente de la normal (perpendicular a la tangente):
+        \[
+          m_N = -\frac{1}{m_T} = -\frac{1}{-\sqrt{2}/2} = \frac{2}{\sqrt{2}} = \sqrt{2} \approx 1.4142
+        \]
+      </div>
+    </div>
+
+    <div class="step-block">
+      <div class="step-head"><span class="step-num">6</span> Ecuación de la recta tangente</div>
+      <div class="step-content">
+        Punto de tangencia: \(\left(\dfrac{3\pi}{4},\;\dfrac{\sqrt{2}}{2}\right)\), pendiente \(m_T = -\dfrac{\sqrt{2}}{2}\)
+        \[
+          y - \frac{\sqrt{2}}{2} = -\frac{\sqrt{2}}{2}\!\left(x - \frac{3\pi}{4}\right)
+        \]
+        \[
+          y = -\frac{\sqrt{2}}{2}\,x + \frac{3\pi\sqrt{2}}{8} + \frac{\sqrt{2}}{2}
+        \]
+      </div>
+    </div>
+
+    <div class="step-block">
+      <div class="step-head"><span class="step-num">7</span> Ecuación de la recta normal</div>
+      <div class="step-content">
+        Mismo punto, pendiente \(m_N = \sqrt{2}\):
+        \[
+          y - \frac{\sqrt{2}}{2} = \sqrt{2}\!\left(x - \frac{3\pi}{4}\right)
+        \]
+        \[
+          y = \sqrt{2}\,x - \frac{3\pi\sqrt{2}}{4} + \frac{\sqrt{2}}{2}
+        \]
+      </div>
+    </div>
+
+    <!-- Answers -->
+    <div class="answer-box">
+      <div class="answer-label">✅ Recta Tangente en x = 3π/4</div>
+      \[
+        y = -\frac{\sqrt{2}}{2}\!\left(x - \frac{3\pi}{4}\right) + \frac{\sqrt{2}}{2}
+      \]
+    </div>
+
+    <div class="normal-box">
+      <div class="normal-label">📐 Recta Normal en x = 3π/4</div>
+      \[
+        y = \sqrt{2}\!\left(x - \frac{3\pi}{4}\right) + \frac{\sqrt{2}}{2}
+      \]
+    </div>
+
+    <!-- Visual tangente + normal -->
+    <div class="vis" style="margin-top:18px">
+      <svg width="100%" viewBox="0 0 680 210">
+        <defs>
+          <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <line x1="40" y1="120" x2="640" y2="120" stroke="#9CA3AF" stroke-width="0.5" marker-end="url(#arr2)"/>
+        <line x1="80" y1="10"  x2="80"  y2="200" stroke="#9CA3AF" stroke-width="0.5" marker-end="url(#arr2)"/>
+        <!-- sen(x) -->
+        <path d="M80,120 C110,60 150,20 200,120 C250,200 290,200 340,120 C390,40 430,20 480,120 C530,200 570,200 620,160"
+              fill="none" stroke="#4B5563" stroke-width="1.5"/>
+        <!-- tangent: slope -√2/2 ≈ -0.707 through (355,107) -->
+        <line x1="120" y1="73"  x2="560" y2="384" stroke="#D97706" stroke-width="1.5"/>
+        <!-- normal: slope √2 ≈ 1.414 through (355,107) -->
+        <line x1="200" y1="228" x2="520" y2="-4"  stroke="#0F6E56" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <!-- Point -->
+        <circle cx="355" cy="107" r="6" fill="#D97706"/>
+        <text x="363" y="101" font-family="Arial" font-size="11" fill="#D97706" font-weight="bold">P (3π/4, √2/2)</text>
+        <!-- labels -->
+        <text x="90"  y="133" font-family="Arial" font-size="11" fill="#9CA3AF">0</text>
+        <text x="630" y="133" font-family="Arial" font-size="11" fill="#9CA3AF">x</text>
+        <text x="84"  y="16"  font-family="Arial" font-size="11" fill="#9CA3AF">y</text>
+        <text x="470" y="60"  font-family="Arial" font-size="11" fill="#D97706">tangente</text>
+        <text x="140" y="200" font-family="Arial" font-size="11" fill="#0F6E56">normal</text>
+        <text x="100" y="205" font-family="Arial" font-size="11" fill="#9CA3AF">y = sen x</text>
+        <!-- angle indicator -->
+        <path d="M355,107 L375,107 A20,20 0 0,0 369,93" fill="none" stroke="#D97706" stroke-width="1" stroke-dasharray="3 2"/>
+        <text x="378" y="108" font-family="Arial" font-size="10" fill="#D97706">θ</text>
+      </svg>
+    </div>
+
+    <!-- Properties used -->
+    <div class="props-used">
+      <div class="props-label">Propiedades y límites utilizados en este taller</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <span class="prop-pill">sen(π/3) = √3/2</span>
+        <span class="prop-pill">sen(3π/4) = √2/2</span>
+        <span class="prop-pill">cos(3π/4) = −√2/2</span>
+        <span class="prop-pill">sen(A+B) = senA·cosB + cosA·senB</span>
+        <span class="prop-pill">lím(h→0) sen(h)/h = 1</span>
+        <span class="prop-pill">lím(h→0) (cosh−1)/h = 0</span>
+        <span class="prop-pill">m_normal = −1/m_tangente</span>
+      </div>
+    </div>
+
+    <div class="lesson-box">
+      <strong>💡 Lo que aprendiste:</strong> La derivada de sen(x) se obtiene por definición usando la identidad de suma y los dos límites trigonométricos fundamentales. El resultado (cos x) es la pendiente exacta de la tangente en cualquier punto. Sin esos límites, el proceso queda bloqueado.
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════ CHEATSHEET ══════════ -->
+<div class="cheatsheet">
+  <h2>⚡ Cheatsheet — Lo esencial para el taller</h2>
+  <div class="cheat-grid">
+    <div class="cheat-item">
+      <h4>Notación más usada</h4>
+      <p>dy/dx (Leibniz) — muestra respecto a qué variable se deriva<br>f'(x) (Lagrange) — más limpia para evaluar en puntos</p>
+    </div>
+    <div class="cheat-item">
+      <h4>TVM vs TVI</h4>
+      <p>TVM = (f(b)−f(a))/(b−a) → pendiente secante<br>TVI = f'(a) por definición → pendiente tangente</p>
+    </div>
+    <div class="cheat-item">
+      <h4>Derivada de sen(x)</h4>
+      <p>Por definición + sen(A+B) + dos límites trig:<br>lím sen(h)/h = 1 y lím (cosh−1)/h = 0<br>→ f'(x) = cos x</p>
+    </div>
+    <div class="cheat-item">
+      <h4>Rectas</h4>
+      <p>Tangente: y−y₀ = f'(x₀)(x−x₀)<br>Normal: y−y₀ = −1/f'(x₀) · (x−x₀)<br>Secante: m = TVM entre dos puntos</p>
+    </div>
+  </div>
+</div>
+
+<p style="font-family:Arial;font-size:12px;color:#9CA3AF;text-align:center;margin-top:40px;padding-bottom:40px;">
+  Instituto Bern Bautista Bilingüe · Cálculo Diferencial 12vo · Generado con Claude Sonnet 4.6
+</p>
+
+</div>
+</body>
+</html>
